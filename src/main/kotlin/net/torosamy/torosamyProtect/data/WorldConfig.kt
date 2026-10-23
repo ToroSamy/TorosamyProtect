@@ -2,6 +2,9 @@ package net.torosamy.torosamyProtect.data
 
 import org.bukkit.Bukkit
 import org.bukkit.GameRule
+import io.papermc.paper.registry.RegistryAccess
+import io.papermc.paper.registry.RegistryKey
+import org.bukkit.NamespacedKey
 import org.bukkit.configuration.ConfigurationSection
 
 class WorldConfig {
@@ -50,38 +53,22 @@ class WorldConfig {
             }
         }
     }
-    
+
     public fun setGameRule(worldName: String) {
         val world = Bukkit.getWorld(worldName) ?: return
-        
-        for (it in this.gameRuleBool) {
-            val rule = GameRule.getByName(it.key) ?: continue
+        val registry = RegistryAccess.registryAccess()
+            .getRegistry(RegistryKey.GAME_RULE)
 
-
-            val isBoxedBoolean = rule.type == java.lang.Boolean::class.java
-
-            val isPrimitiveBoolean = rule.type == java.lang.Boolean.TYPE
-
-            if (!isBoxedBoolean && !isPrimitiveBoolean) {
-                continue
-            }
-
-
-            world.setGameRule(rule as GameRule<Boolean>, it.value)
+        for ((name, value) in this.gameRuleBool) {
+            val rule = registry.get(NamespacedKey.minecraft(name.lowercase())) ?: continue
+            @Suppress("UNCHECKED_CAST")
+            world.setGameRule(rule as GameRule<Boolean>, value)
         }
 
-        for (it in this.gameRuleNumber) {
-            val rule = GameRule.getByName(it.key) ?: continue
-
-            val isBoxedInteger = rule.type == java.lang.Integer::class.java
-
-            val isPrimitiveInteger = rule.type == Integer.TYPE
-
-            if (!isBoxedInteger && !isPrimitiveInteger) {
-                continue
-            }
-            
-            world.setGameRule(rule as GameRule<Int>, it.value)
+        for ((name, value) in this.gameRuleNumber) {
+            val rule = registry.get(NamespacedKey.minecraft(name.lowercase())) ?: continue
+            @Suppress("UNCHECKED_CAST")
+            world.setGameRule(rule as GameRule<Int>, value)
         }
     }
 
