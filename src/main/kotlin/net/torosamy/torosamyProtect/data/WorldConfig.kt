@@ -24,7 +24,7 @@ class WorldConfig {
     val preventCraft: Option
     
 
-    public constructor(config: ConfigurationSection) {
+    constructor(config: ConfigurationSection) {
         this.farmProtection = config.getBoolean("farmProtection", true)
         this.preventSculkCatalyst = config.getBoolean("preventSculkCatalyst", true)
         
@@ -54,7 +54,7 @@ class WorldConfig {
         }
     }
 
-    public fun setGameRule(worldName: String) {
+    fun setGameRule(worldName: String) {
         val world = Bukkit.getWorld(worldName) ?: return
         val registry = RegistryAccess.registryAccess()
             .getRegistry(RegistryKey.GAME_RULE)
@@ -77,7 +77,7 @@ class WorldConfig {
         val isPreventList: Boolean
         val list: ArrayList<String> = arrayListOf()
 
-        public constructor(config: ConfigurationSection?) {
+        constructor(config: ConfigurationSection?) {
             if (config == null) {
                 this.enable = true
                 this.isPreventList = false
@@ -89,7 +89,7 @@ class WorldConfig {
             this.list.addAll(config.getStringList("list"))
         }
         
-        public fun prevent(worldName: String): Boolean {
+        fun prevent(worldName: String): Boolean {
             if (!this.enable) {
                 return false
             }

@@ -6,7 +6,6 @@ import net.torosamy.torosamyProtect.TorosamyProtect
 import net.torosamy.torosamyProtect.api.TorosamyProtectAPI
 import net.torosamy.torosamyProtect.utils.ConfigUtil
 import org.bukkit.Location
-import org.bukkit.entity.Entity
 import org.bukkit.entity.EntityType
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
@@ -17,31 +16,9 @@ import org.bukkit.event.entity.EntityExplodeEvent
 import org.bukkit.event.hanging.HangingBreakByEntityEvent
 import org.bukkit.event.hanging.HangingBreakEvent
 import org.bukkit.event.vehicle.VehicleDamageEvent
-import kotlin.math.E
 
 
 class ExplosionProtectListener : Listener {
-    companion object {
-        private fun hasResidence(location: Location): Boolean {
-            return ResidenceApi.getResidenceManager().getByLoc(location) != null
-        }
-
-        private fun isExplosive(type: EntityType): Boolean {
-            if (ConfigUtil.mainConfig.debug) println("isExplosive: ${type}")
-
-            return when (type) {
-                EntityType.PLAYER,
-                EntityType.TNT,
-                EntityType.TNT_MINECART,
-                EntityType.CREEPER,
-                EntityType.DRAGON_FIREBALL,
-                EntityType.FIREBALL -> true
-                else -> false
-            }
-        }
-    }
-
-
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     fun onEntityExplode(event: EntityExplodeEvent) {
         val worldConfig = TorosamyProtectAPI.getWorld(event.location.world.name) ?: return
@@ -50,7 +27,7 @@ class ExplosionProtectListener : Listener {
             return
         }
         
-        if (TorosamyProtect.isUseRes && hasResidence(event.location)) {
+        if (TorosamyProtect.getInstance().residence() && hasResidence(event.location)) {
             return
         }
 
@@ -67,7 +44,7 @@ class ExplosionProtectListener : Listener {
             return
         }
 
-        if (TorosamyProtect.isUseRes && hasResidence(event.block.location)) {
+        if (TorosamyProtect.getInstance().residence() && hasResidence(event.block.location)) {
             return
         }
         
@@ -88,7 +65,7 @@ class ExplosionProtectListener : Listener {
             return
         }
 
-        if (TorosamyProtect.isUseRes && hasResidence(event.entity.location)) {
+        if (TorosamyProtect.getInstance().residence() && hasResidence(event.entity.location)) {
             return
         }
         
@@ -114,10 +91,28 @@ class ExplosionProtectListener : Listener {
             return
         }
 
-        if (TorosamyProtect.isUseRes && hasResidence(event.vehicle.location)) {
+        if (TorosamyProtect.getInstance().residence() && hasResidence(event.vehicle.location)) {
             return
         }
         
         event.isCancelled = true
+    }
+
+    private fun hasResidence(location: Location): Boolean {
+        return ResidenceApi.getResidenceManager().getByLoc(location) != null
+    }
+
+    private fun isExplosive(type: EntityType): Boolean {
+        if (ConfigUtil.mainConfig.debug) println("isExplosive: ${type}")
+
+        return when (type) {
+            EntityType.PLAYER,
+            EntityType.TNT,
+            EntityType.TNT_MINECART,
+            EntityType.CREEPER,
+            EntityType.DRAGON_FIREBALL,
+            EntityType.FIREBALL -> true
+            else -> false
+        }
     }
 }

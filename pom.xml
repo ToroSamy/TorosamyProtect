@@ -6,11 +6,16 @@
 
     <parent>
         <groupId>net.torosamy</groupId>
-        <artifactId>torosamy-minecraft-plugin</artifactId>
+        <artifactId>torosamy-maven-parent</artifactId>
         <version>1.0-SNAPSHOT</version>
+        <relativePath>../torosamy-maven-parent/pom.xml</relativePath>
     </parent>
     <artifactId>TorosamyProtect</artifactId>
-    <version>${TorosamyProtect.version}</version>
+    <version>${revision}</version>
+
+    <properties>
+        <revision>${TorosamyProtect.version}</revision>
+    </properties>
 
 
     <dependencies>

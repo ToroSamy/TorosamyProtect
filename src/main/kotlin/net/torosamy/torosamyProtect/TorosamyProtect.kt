@@ -14,16 +14,19 @@ import org.bukkit.plugin.java.JavaPlugin
 class TorosamyProtect : JavaPlugin() {
 
     companion object {
-        lateinit var plugin: TorosamyProtect
-        var isUseRes: Boolean = false
+        private lateinit var plugin: TorosamyProtect
+        fun getInstance() : TorosamyProtect = plugin
     }
 
     override fun onEnable() {
         plugin = this
-        isUseRes = server.pluginManager.isPluginEnabled("Residence")
-        if(isUseRes) Bukkit.getConsoleSender().sendMessage(MessageUtil.format ("&b[服务器娘]&a插件 &eTorosamyProtect &a检测到 &eResidence &a开启"))
-        else Bukkit.getConsoleSender().sendMessage(MessageUtil.format ("&b[服务器娘]&c插件 &eTorosamyProtect &c检测到 &eResidence &c未开启"))
-        
+
+        if (residence()) {
+            Bukkit.getConsoleSender().sendMessage(MessageUtil.component ("&b[服务器娘]&a插件 &eTorosamyProtect &a检测到 &eResidence &a开启"))
+        } else {
+            Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c插件 &eTorosamyProtect &c检测到 &eResidence &c未开启"))
+        }
+
         ConfigUtil.initConfig()
         ConfigUtil.reloadConfig()
         TorosamyProtectAPI.loadWorlds()
@@ -31,12 +34,16 @@ class TorosamyProtect : JavaPlugin() {
         ListenerUtil.registerListener()
 
 
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format ("&b[服务器娘]&a插件 &eTorosamyProtect &a成功开启喵~"))
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format ("&b[服务器娘]&a作者 &eTorosamy|yweiyang"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component ("&b[服务器娘]&a插件 &eTorosamyProtect &a成功开启喵~"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component ("&b[服务器娘]&a作者 &eTorosamy|yweiyang"))
     }
     override fun onDisable() {
         ConfigUtil.saveConfig()
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format ("&b[服务器娘]&c插件 &eTorosamyProtect &c成功关闭喵~"))
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format ("&b[服务器娘]&c作者 &eTorosamy|yweiyang"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component ("&b[服务器娘]&c插件 &eTorosamyProtect &c成功关闭喵~"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component ("&b[服务器娘]&c作者 &eTorosamy|yweiyang"))
+    }
+
+    fun residence() : Boolean {
+        return server.pluginManager.isPluginEnabled("Residence")
     }
 }

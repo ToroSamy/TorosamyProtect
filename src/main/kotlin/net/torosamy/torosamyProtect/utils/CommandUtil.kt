@@ -4,14 +4,12 @@ import net.torosamy.torosamyCore.commands.CommandManager
 import net.torosamy.torosamyProtect.TorosamyProtect
 import net.torosamy.torosamyProtect.commands.AdminCommands
 
-class CommandUtil {
-    companion object {
-        private val commanderManager: CommandManager = CommandManager(TorosamyProtect.plugin)
+object CommandUtil {
+    private val commanderManager: CommandManager = CommandManager(TorosamyProtect.getInstance())
 
-        public val ADMIN_COMMANDS: AdminCommands = AdminCommands()
+    val ADMIN_COMMANDS: AdminCommands = AdminCommands()
 
-        fun registerCommand() {
-            commanderManager.annotationParser.parse(ADMIN_COMMANDS)
-        }
+    fun registerCommand() {
+        commanderManager.annotationParser.parse(ADMIN_COMMANDS)
     }
 }

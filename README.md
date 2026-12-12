@@ -55,10 +55,6 @@ default-world-config:
 reload-message: "&b[服务器娘]&a插件 &eTorosamyProtect &a重载成功喵~"
 ```
 
-## Contact Author
-
-- qq: 1364596766
-- website: https://www.torosamy.net
 
 ## License
 

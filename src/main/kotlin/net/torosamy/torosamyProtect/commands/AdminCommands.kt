@@ -23,7 +23,7 @@ class AdminCommands {
     fun reloadConfig(sender: CommandSender) {
         ConfigUtil.reloadConfig()
         TorosamyProtectAPI.loadWorlds()
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.reloadMessage))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.reloadMessage))
     }
 
     @Command(value = "tsp gamerule numeric lookup <world>")
@@ -33,7 +33,7 @@ class AdminCommands {
         val world = Bukkit.getWorld(worldName)
 
         if (world == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.notFoundWorld))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.notFoundWorld))
             return
         }
 
@@ -61,7 +61,7 @@ class AdminCommands {
         val world = Bukkit.getWorld(worldName)
 
         if (world == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.notFoundWorld))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.notFoundWorld))
             return
         }
 

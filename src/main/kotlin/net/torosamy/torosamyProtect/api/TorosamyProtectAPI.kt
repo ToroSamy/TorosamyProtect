@@ -4,26 +4,22 @@ import net.torosamy.torosamyCore.api.TorosamyCoreAPI
 import net.torosamy.torosamyProtect.TorosamyProtect
 import net.torosamy.torosamyProtect.data.WorldConfig
 
-class TorosamyProtectAPI {
-    companion object {
-        val worldConfigs: HashMap<String, WorldConfig> = HashMap()
-        
-        fun loadWorlds() {
-            worldConfigs.clear()
+object TorosamyProtectAPI {
+    val worldConfigs: HashMap<String, WorldConfig> = HashMap()
 
-            for (it in TorosamyCoreAPI.getConfigs(TorosamyProtect.plugin, listOf("worlds"))) {
-                val worldName = it.key
-                
-                val worldConfig = WorldConfig(it.value)
-                
-                worldConfig.setGameRule(worldName)
+    fun loadWorlds() {
+        worldConfigs.clear()
 
-                worldConfigs[worldName] = worldConfig
-            }
+        for ((worldName, value) in TorosamyCoreAPI.getConfigs(TorosamyProtect.getInstance(), listOf("worlds"))) {
+            val worldConfig = WorldConfig(value)
+
+            worldConfig.setGameRule(worldName)
+
+            worldConfigs[worldName] = worldConfig
         }
-        
-        fun getWorld(worldName: String): WorldConfig? {
-            return worldConfigs[worldName]
-        }
+    }
+
+    fun getWorld(worldName: String): WorldConfig? {
+        return worldConfigs[worldName]
     }
 }
